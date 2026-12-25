@@ -1,5 +1,5 @@
 
-import { ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild } from '@angular/core';
 import { register } from 'swiper/element';
 import { Swiper, SwiperOptions } from 'swiper/types';
 
@@ -8,7 +8,6 @@ import { Swiper, SwiperOptions } from 'swiper/types';
     imports: [],
     templateUrl: './skills.component.html',
     styleUrl: './skills.component.scss',
-    changeDetection: ChangeDetectionStrategy.Eager,
     schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class SkillsComponent {

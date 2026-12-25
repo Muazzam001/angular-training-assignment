@@ -1,5 +1,5 @@
 import { AsyncPipe, NgClass } from '@angular/common';
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { share } from 'rxjs';
 
@@ -7,7 +7,6 @@ import { share } from 'rxjs';
     selector: 'app-test',
     imports: [RouterModule, AsyncPipe, NgClass],
     templateUrl: './test.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './test.component.scss'
 })
 export class TestComponent {

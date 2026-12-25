@@ -1,78 +1,66 @@
-<div class="resume-section px-5 py-8 md:p-8 bg-white dark:bg-nightBlack rounded-2xl lg:p-10 2xl:p-13">
-  <div
-    class="inline-flex items-center gap-2 px-4 py-2 text-xs tracking-wide text-black dark:text-white border lg:px-5 section-name border-platinum dark:border-greyBlack200 rounded-4xl">
-    <i class="fal fa-folder-open text-theme"></i>
-    RESUME
-  </div>
-  <div class="mb-8 mt-7 md:my-10 section-title">
-    <h2 class="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
-      Work <span class="font-semibold text-theme">Experience</span>
-    </h2>
-    <p class="max-w-xl mt-4 md:mt-6 subtitle">
-      I design products that are more than pretty. I make them shippable
-      and usable.
-    </p>
-  </div>
-  <!--./section-title-->
+<article class="overflow-hidden bg-white dark:bg-nightBlack rounded-2xl shadow-[0_10px_40px_rgba(15,23,42,0.04)]">
+  <header class="flex items-start justify-between gap-4 px-5 py-6 md:px-10 md:py-8 border-b border-platinum dark:border-metalBlack bg-[linear-gradient(135deg,#fff_65%,#edf9f6_100%)] dark:bg-[linear-gradient(135deg,#171717_65%,#12352d_100%)]">
+    <div>
+      <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-theme">Resume</p>
+      <h2 class="m-0 text-[28px] md:text-[38px] font-light uppercase tracking-[-0.04em] text-black dark:text-white">
+        Muazzam <strong class="font-extrabold text-theme">Younus</strong>
+      </h2>
+    </div>
+    <a class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-theme px-0 text-[0] font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-themeHover md:h-auto md:w-auto md:px-4 md:py-3 md:text-xs"
+      href="./assets/files/muazzam-resume.pdf" download>
+      <i class="fal fa-download text-sm"></i>
+      <span class="hidden md:inline">Download CV</span>
+    </a>
+  </header>
 
-  <div class="experience">
-    <ul
-      class="space-y-5 md:space-y-11 relative md:before:content-[''] md:before:absolute md:before:left-64 md:before:border-r md:before:border-platinum md:dark:before:border-metalBlack md:before:h-[calc(100%_-1.5rem)] md:before:top-1/2 md:before:-translate-y-1/2 *:p-5 *:border *:rounded-xl md:*:flex max-md:*:space-y-2 *:border-platinum dark:*:border-metalBlack md:*:border-0 md:*:p-0 md:*:rounded-none">
+  <section class="px-5 pt-6 pb-3 md:px-10 md:pt-9 md:pb-5">
+    <h3 class="mb-5 flex items-center gap-3 text-base font-extrabold uppercase text-black dark:text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#e5f8f3] text-[11px] text-[#00a781] dark:bg-[#17352f]">01</span>
+      Experience
+    </h3>
+    <div>
       @for (experienceItem of experienceData; track experienceItem) {
-        <li>
-          <div class="flex items-center justify-between mb-5 md:w-64 md:block md:mb-0">
-            <h6 class="text-sm font-medium text-black dark:text-white text-opacity-60 md:text-base md:text-opacity-100">
-              {{experienceItem.companyName}}
-            </h6>
-            <p class="text-[13px] md:text-sm text-theme">
-              {{experienceItem.fromDate}} - {{experienceItem.toDate}}
-            </p>
+        <div class="grid gap-3 border-t border-platinum py-4 md:grid-cols-[14rem_1fr] md:gap-8 md:py-5 dark:border-metalBlack">
+          <div class="flex flex-col gap-1.5">
+            <strong class="text-[15px] text-black dark:text-white">{{experienceItem.companyName}}</strong>
+            <span class="text-xs font-bold text-theme">{{experienceItem.fromDate}} - {{experienceItem.toDate}}</span>
           </div>
-          <div
-            class="md:flex-1 md:pl-16 relative md:before:content-[''] md:before:absolute md:before:-left-1 md:before:top-3 md:before:w-2 md:before:h-2 md:before:bg-theme md:before:rounded-full md:before:shadow-dots_glow">
-            <h4 class="text-xl xl:text-2xl font-medium xl:font-medium leading-7 text-black dark:text-white mb-2.5">
-              {{experienceItem.designation}} @if (experienceItem.designationSub) {
-              <small
-              >({{experienceItem.designationSub}})</small>
+          <div>
+            <h4 class="m-0 text-base font-extrabold text-black dark:text-white">{{experienceItem.designation}}</h4>
+            @if (experienceItem.designationSub) {
+              <p class="mt-0.5 mb-2 text-xs text-[#6f7884] dark:text-white/60">{{experienceItem.designationSub}}</p>
             }
-          </h4>
-          <p>{{experienceItem.description}}</p>
+            <ul class="mt-2.5 mb-0 list-none p-0">
+              @for (responsibility of experienceItem.responsibilities; track responsibility) {
+                <li class="relative my-1 pl-3.5 text-[13px] leading-[1.55] text-[#69717c] dark:text-white/65 before:absolute before:left-0 before:top-[0.62em] before:h-1 before:w-1 before:rounded-full before:bg-theme before:content-['']">
+                  {{responsibility}}
+                </li>
+              }
+            </ul>
+          </div>
         </div>
-      </li>
-    }
-  </ul>
-</div>
-<br />
-<div class="mb-8 mt-7 md:my-10 section-title">
-  <h2 class="title text-[32px] md:text-4xl lg:text-5xl font-extralight text-black dark:text-white leading-1.27">
-    My <span class="font-semibold text-theme">Education</span>
-  </h2>
-  <p class="max-w-xl mt-4 md:mt-6 subtitle">
-    I design products that are more than pretty. I make them shippable
-    and usable, tempor non mollit dolor et do aute
-  </p>
-</div>
+      }
+    </div>
+  </section>
 
-<div class="experience">
-  <ul
-    class="space-y-5 md:space-y-11 relative md:before:content-[''] md:before:absolute md:before:left-64 md:before:border-r md:before:border-platinum md:dark:before:border-metalBlack md:before:h-[calc(100%_-1.5rem)] md:before:top-1/2 md:before:-translate-y-1/2 *:p-5 *:border *:rounded-xl md:*:flex max-md:*:space-y-2 *:border-platinum dark:*:border-metalBlack md:*:border-0 md:*:p-0 md:*:rounded-none">
-    @for (educationItem of educationData; track educationItem) {
-      <li>
-        <div class="flex items-center justify-between mb-5 md:w-64 md:block md:mb-0">
-          <h6 class="text-sm font-medium text-black dark:text-white text-opacity-60 md:text-base md:text-opacity-100">
-            {{educationItem.schoolName}}
-          </h6>
-          <p class="text-[13px] md:text-sm text-theme"> {{educationItem.fromDate}} - {{educationItem.toDate}}</p>
+  <section class="px-5 pt-6 pb-6 md:px-10 md:pt-9 md:pb-9 bg-[#fbfcfd] dark:bg-[#151515]">
+    <h3 class="mb-5 flex items-center gap-3 text-base font-extrabold uppercase text-black dark:text-white">
+      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#e5f8f3] text-[11px] text-[#00a781] dark:bg-[#17352f]">02</span>
+      Education
+    </h3>
+    <div>
+      @for (educationItem of educationData; track educationItem) {
+        <div class="grid gap-3 border-y border-platinum py-4 md:grid-cols-[14rem_1fr] md:gap-8 md:py-5 dark:border-metalBlack">
+          <div class="flex flex-col gap-1.5">
+            <strong class="text-[15px] text-black dark:text-white">{{educationItem.schoolName}}</strong>
+            <span class="text-xs font-bold text-theme">{{educationItem.fromDate}} - {{educationItem.toDate}}</span>
+          </div>
+          <div>
+            <h4 class="m-0 text-base font-extrabold text-black dark:text-white">{{educationItem.degree}}</h4>
+            <p class="mt-1 mb-0 text-[13px] text-[#69717c] dark:text-white/65">{{educationItem.description}}</p>
+          </div>
         </div>
-        <div
-          class="md:flex-1 md:pl-16 relative md:before:content-[''] md:before:absolute md:before:-left-1 md:before:top-3 md:before:w-2 md:before:h-2 md:before:bg-theme md:before:rounded-full md:before:shadow-dots_glow">
-          <h4 class="text-xl xl:text-2xl font-medium xl:font-medium leading-7 text-black dark:text-white mb-2.5">
-            {{educationItem.degree}}
-          </h4>
-          <p>{{educationItem.description}}</p>
-        </div>
-      </li>
-    }
-  </ul>
-</div>
-</div>
+      }
+    </div>
+  </section>
+</article>

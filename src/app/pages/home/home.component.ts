@@ -1,4 +1,4 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { Component } from '@angular/core';
 import { MobileMenuComponent } from "../../shared/components/mobile-menu/mobile-menu.component";
 import { MobileSidebarComponent } from "../../shared/components/mobile-sidebar/mobile-sidebar.component";
 import { TestComponent } from '../../shared/components/test/test.component';
@@ -35,7 +35,6 @@ import { TestimonialsComponent } from "./components/testimonials/testimonials.co
         TestComponent,
     ],
     templateUrl: './home.component.html',
-    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './home.component.scss'
 })
 export class HomeComponent {
