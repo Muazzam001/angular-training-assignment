@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { MobileMenuComponent } from "../../shared/components/mobile-menu/mobile-menu.component";
 import { MobileSidebarComponent } from "../../shared/components/mobile-sidebar/mobile-sidebar.component";
 import { TestComponent } from '../../shared/components/test/test.component';
@@ -16,27 +16,27 @@ import { SkillsComponent } from "./components/skills/skills.component";
 import { TestimonialsComponent } from "./components/testimonials/testimonials.component";
 
 @Component({
-  selector: 'app-home',
-  standalone: true,
-  imports: [
-    MobileMenuComponent,
-    MobileSidebarComponent,
-    LeftSidebarComponent,
-    NavbarComponent,
-    IntroComponent,
-    AboutComponent,
-    ServicesComponent,
-    SkillsComponent,
-    ResumeComponent,
-    PortfoliosComponent,
-    BlogsComponent,
-    TestimonialsComponent,
-    ContactComponent,
-    FooterComponent,
-    TestComponent,
-],
-  templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+    selector: 'app-home',
+    imports: [
+        MobileMenuComponent,
+        MobileSidebarComponent,
+        LeftSidebarComponent,
+        NavbarComponent,
+        IntroComponent,
+        AboutComponent,
+        ServicesComponent,
+        SkillsComponent,
+        ResumeComponent,
+        PortfoliosComponent,
+        BlogsComponent,
+        TestimonialsComponent,
+        ContactComponent,
+        FooterComponent,
+        TestComponent,
+    ],
+    templateUrl: './home.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './home.component.scss'
 })
 export class HomeComponent {
 

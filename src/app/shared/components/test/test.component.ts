@@ -1,14 +1,14 @@
 import { AsyncPipe, NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { share } from 'rxjs';
 
 @Component({
-  selector: 'app-test',
-  standalone: true,
-  imports: [RouterModule, AsyncPipe, NgClass],
-  templateUrl: './test.component.html',
-  styleUrl: './test.component.scss'
+    selector: 'app-test',
+    imports: [RouterModule, AsyncPipe, NgClass],
+    templateUrl: './test.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './test.component.scss'
 })
 export class TestComponent {
   activeFragment: any;

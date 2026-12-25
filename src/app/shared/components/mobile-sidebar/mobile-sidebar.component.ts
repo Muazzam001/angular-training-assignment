@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-mobile-sidebar',
-  standalone: true,
-  imports: [],
-  templateUrl: './mobile-sidebar.component.html',
-  styleUrl: './mobile-sidebar.component.scss'
+    selector: 'app-mobile-sidebar',
+    imports: [],
+    templateUrl: './mobile-sidebar.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './mobile-sidebar.component.scss'
 })
 export class MobileSidebarComponent {
 

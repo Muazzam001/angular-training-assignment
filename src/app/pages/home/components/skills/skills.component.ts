@@ -1,16 +1,15 @@
-import { NgFor } from '@angular/common';
-import { ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild } from '@angular/core';
+
+import { ChangeDetectorRef, Component, CUSTOM_ELEMENTS_SCHEMA, ElementRef, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { register } from 'swiper/element';
 import { Swiper, SwiperOptions } from 'swiper/types';
 
 @Component({
-  selector: 'app-skills',
-  standalone: true,
-  imports: [NgFor],
-  templateUrl: './skills.component.html',
-  styleUrl: './skills.component.scss',
-  schemas: [CUSTOM_ELEMENTS_SCHEMA],
-
+    selector: 'app-skills',
+    imports: [],
+    templateUrl: './skills.component.html',
+    styleUrl: './skills.component.scss',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class SkillsComponent {
   @ViewChild('skillsSwiperContainer') skillsSwiperContainerRef!: ElementRef;

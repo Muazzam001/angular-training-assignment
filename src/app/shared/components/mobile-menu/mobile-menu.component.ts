@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-mobile-menu',
-  standalone: true,
-  imports: [],
-  templateUrl: './mobile-menu.component.html',
-  styleUrl: './mobile-menu.component.scss'
+    selector: 'app-mobile-menu',
+    imports: [],
+    templateUrl: './mobile-menu.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './mobile-menu.component.scss'
 })
 export class MobileMenuComponent {
 

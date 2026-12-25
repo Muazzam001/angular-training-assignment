@@ -1,13 +1,13 @@
-import { NgFor, NgIf, PercentPipe } from '@angular/common';
-import { Component } from '@angular/core';
+import { PercentPipe } from '@angular/common';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { dataDetail, dataInfo, dataSkills } from './data';
 
 @Component({
-  selector: 'app-about',
-  standalone: true,
-  imports: [NgFor, NgIf, PercentPipe],
-  templateUrl: './about.component.html',
-  styleUrl: './about.component.scss'
+    selector: 'app-about',
+    imports: [PercentPipe],
+    templateUrl: './about.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './about.component.scss'
 })
 export class AboutComponent {
   infoData: any[] = dataInfo;

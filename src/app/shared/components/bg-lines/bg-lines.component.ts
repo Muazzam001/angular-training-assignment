@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
-  selector: 'app-bg-lines',
-  standalone: true,
-  imports: [],
-  templateUrl: './bg-lines.component.html',
-  styleUrl: './bg-lines.component.scss'
+    selector: 'app-bg-lines',
+    imports: [],
+    templateUrl: './bg-lines.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './bg-lines.component.scss'
 })
 export class BgLinesComponent {
 

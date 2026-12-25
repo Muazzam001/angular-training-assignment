@@ -1,3 +1,5 @@
+@reference "../../../../../tailwind.css";
+
 .clipped-image {
   @layer {
     @apply w-[100px] h-[100px] object-cover mx-auto;
