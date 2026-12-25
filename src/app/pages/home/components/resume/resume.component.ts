@@ -1,6 +1,6 @@
 
 import { Component } from '@angular/core';
-import { dataEducation, dataExperience } from './data';
+import { dataEducation, dataExperience, resumeProfile, resumeSkillGroups } from './data';
 
 @Component({
     selector: 'app-resume',
@@ -9,6 +9,8 @@ import { dataEducation, dataExperience } from './data';
     styleUrl: './resume.component.scss'
 })
 export class ResumeComponent {
-  experienceData: any[] = dataExperience;
-  educationData: any[] = dataEducation;
+  readonly profile = resumeProfile;
+  readonly skillGroups = resumeSkillGroups;
+  readonly experienceData = dataExperience;
+  readonly educationData = dataEducation;
 }

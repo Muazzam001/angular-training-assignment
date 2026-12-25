@@ -1,66 +1,117 @@
-<article class="overflow-hidden bg-white dark:bg-nightBlack rounded-2xl shadow-[0_10px_40px_rgba(15,23,42,0.04)]">
-  <header class="flex items-start justify-between gap-4 px-5 py-6 md:px-10 md:py-8 border-b border-platinum dark:border-metalBlack bg-[linear-gradient(135deg,#fff_65%,#edf9f6_100%)] dark:bg-[linear-gradient(135deg,#171717_65%,#12352d_100%)]">
-    <div>
-      <p class="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-theme">Resume</p>
-      <h2 class="m-0 text-[28px] md:text-[38px] font-light uppercase tracking-[-0.04em] text-black dark:text-white">
-        Muazzam <strong class="font-extrabold text-theme">Younus</strong>
-      </h2>
+<article class="overflow-hidden rounded-2xl bg-white p-5 text-black dark:bg-nightBlack dark:text-white md:p-8 lg:p-10">
+  <header class="border-b border-platinum pb-6 dark:border-metalBlack md:pb-8">
+    <div class="flex flex-wrap items-start justify-between gap-5">
+      <div>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.18em] text-theme">Curriculum vitae</p>
+        <h2 class="m-0 text-3xl font-light uppercase tracking-tight md:text-4xl">
+          {{profile.name}}
+        </h2>
+        <p class="mt-2 text-lg font-medium text-theme">{{profile.role}}</p>
+        <p class="mt-3 max-w-2xl text-sm">{{profile.headline}}</p>
+      </div>
+      <a
+        class="inline-flex items-center gap-2 rounded-4xl bg-theme px-5 py-3 text-sm font-semibold text-white transition hover:bg-themeHover"
+        href="./assets/files/muazzam-resume.pdf"
+        download
+      >
+        <i class="fal fa-download" aria-hidden="true"></i>
+        Download CV
+      </a>
     </div>
-    <a class="inline-flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full bg-theme px-0 text-[0] font-bold text-white transition duration-200 hover:-translate-y-px hover:bg-themeHover md:h-auto md:w-auto md:px-4 md:py-3 md:text-xs"
-      href="./assets/files/muazzam-resume.pdf" download>
-      <i class="fal fa-download text-sm"></i>
-      <span class="hidden md:inline">Download CV</span>
-    </a>
+
+    <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <span><i class="fal fa-map-marker-alt mr-2 text-theme" aria-hidden="true"></i>{{profile.location}}</span>
+      <a class="hover:text-theme" [href]="'mailto:' + profile.email">
+        <i class="fal fa-envelope mr-2 text-theme" aria-hidden="true"></i>{{profile.email}}
+      </a>
+      <a class="hover:text-theme" [href]="'tel:' + profile.phone">
+        <i class="fal fa-phone mr-2 text-theme" aria-hidden="true"></i>{{profile.phone}}
+      </a>
+      <a class="hover:text-theme" [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-linkedin-in mr-2 text-theme" aria-hidden="true"></i>LinkedIn
+      </a>
+      <a class="hover:text-theme" [href]="profile.website" target="_blank" rel="noopener noreferrer">
+        <i class="fal fa-globe mr-2 text-theme" aria-hidden="true"></i>Portfolio
+      </a>
+      <a class="hover:text-theme" [href]="profile.github" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-github mr-2 text-theme" aria-hidden="true"></i>GitHub
+      </a>
+    </div>
   </header>
 
-  <section class="px-5 pt-6 pb-3 md:px-10 md:pt-9 md:pb-5">
-    <h3 class="mb-5 flex items-center gap-3 text-base font-extrabold uppercase text-black dark:text-white">
-      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#e5f8f3] text-[11px] text-[#00a781] dark:bg-[#17352f]">01</span>
-      Experience
-    </h3>
-    <div>
-      @for (experienceItem of experienceData; track experienceItem) {
-        <div class="grid gap-3 border-t border-platinum py-4 md:grid-cols-[14rem_1fr] md:gap-8 md:py-5 dark:border-metalBlack">
-          <div class="flex flex-col gap-1.5">
-            <strong class="text-[15px] text-black dark:text-white">{{experienceItem.companyName}}</strong>
-            <span class="text-xs font-bold text-theme">{{experienceItem.fromDate}} - {{experienceItem.toDate}}</span>
-          </div>
-          <div>
-            <h4 class="m-0 text-base font-extrabold text-black dark:text-white">{{experienceItem.designation}}</h4>
-            @if (experienceItem.designationSub) {
-              <p class="mt-0.5 mb-2 text-xs text-[#6f7884] dark:text-white/60">{{experienceItem.designationSub}}</p>
-            }
-            <ul class="mt-2.5 mb-0 list-none p-0">
-              @for (responsibility of experienceItem.responsibilities; track responsibility) {
-                <li class="relative my-1 pl-3.5 text-[13px] leading-[1.55] text-[#69717c] dark:text-white/65 before:absolute before:left-0 before:top-[0.62em] before:h-1 before:w-1 before:rounded-full before:bg-theme before:content-['']">
-                  {{responsibility}}
-                </li>
-              }
-            </ul>
-          </div>
-        </div>
-      }
-    </div>
+  <section class="border-b border-platinum py-6 dark:border-metalBlack md:py-8" aria-labelledby="profile-heading">
+    <h3 id="profile-heading" class="mb-4 text-lg font-semibold">Professional Profile</h3>
+    @for (paragraph of profile.summary; track paragraph) {
+      <p class="mb-2 text-sm leading-6 last:mb-0">{{paragraph}}</p>
+    }
   </section>
 
-  <section class="px-5 pt-6 pb-6 md:px-10 md:pt-9 md:pb-9 bg-[#fbfcfd] dark:bg-[#151515]">
-    <h3 class="mb-5 flex items-center gap-3 text-base font-extrabold uppercase text-black dark:text-white">
-      <span class="grid h-8 w-8 place-items-center rounded-full bg-[#e5f8f3] text-[11px] text-[#00a781] dark:bg-[#17352f]">02</span>
-      Education
-    </h3>
-    <div>
-      @for (educationItem of educationData; track educationItem) {
-        <div class="grid gap-3 border-y border-platinum py-4 md:grid-cols-[14rem_1fr] md:gap-8 md:py-5 dark:border-metalBlack">
-          <div class="flex flex-col gap-1.5">
-            <strong class="text-[15px] text-black dark:text-white">{{educationItem.schoolName}}</strong>
-            <span class="text-xs font-bold text-theme">{{educationItem.fromDate}} - {{educationItem.toDate}}</span>
-          </div>
-          <div>
-            <h4 class="m-0 text-base font-extrabold text-black dark:text-white">{{educationItem.degree}}</h4>
-            <p class="mt-1 mb-0 text-[13px] text-[#69717c] dark:text-white/65">{{educationItem.description}}</p>
-          </div>
+  <div class="grid gap-8 pt-6 md:pt-8 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-10">
+    <section aria-labelledby="experience-heading">
+      <h3 id="experience-heading" class="mb-5 text-lg font-semibold">Professional Experience</h3>
+      <div class="space-y-6">
+        @for (experience of experienceData; track experience.id) {
+          <article class="border-l border-platinum pl-4 dark:border-metalBlack md:pl-5">
+            <div class="flex flex-col justify-between gap-1 sm:flex-row sm:items-start sm:gap-4">
+              <div>
+                <h4 class="m-0 text-base font-semibold">{{experience.role}}</h4>
+                <p class="mt-1 text-sm text-theme">{{experience.company}}</p>
+              </div>
+              <div class="flex shrink-0 gap-2 text-xs sm:flex-col sm:items-end sm:gap-1">
+                <span>{{experience.period}}</span>
+                <span class="text-theme">{{experience.employmentType}}</span>
+              </div>
+            </div>
+            <ul class="mt-3 list-disc space-y-1 pl-4 text-sm leading-6">
+              @for (responsibility of experience.responsibilities; track responsibility) {
+                <li>{{responsibility}}</li>
+              }
+            </ul>
+            @if (experience.technologies.length > 0) {
+              <p class="mt-2 text-xs leading-5">
+                <span class="font-semibold text-theme">Technologies:</span>
+                {{experience.technologies.join(' · ')}}
+              </p>
+            }
+          </article>
+        }
+      </div>
+    </section>
+
+    <aside class="space-y-7">
+      <section aria-labelledby="skills-heading">
+        <h3 id="skills-heading" class="mb-4 text-lg font-semibold">Skills</h3>
+        <div class="space-y-4">
+          @for (group of skillGroups; track group.label) {
+            <div>
+              <h4 class="mb-2 text-sm font-medium">{{group.label}}</h4>
+              <ul class="flex flex-wrap gap-2">
+                @for (skill of group.skills; track skill) {
+                  <li class="rounded-full border border-platinum px-3 py-1 text-xs dark:border-metalBlack">{{skill}}</li>
+                }
+              </ul>
+            </div>
+          }
         </div>
-      }
-    </div>
-  </section>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h3 id="education-heading" class="mb-4 text-lg font-semibold">Education</h3>
+        <div class="space-y-4">
+          @for (education of educationData; track education.institution) {
+            <div>
+              <h4 class="text-sm font-medium">{{education.credential}}</h4>
+              <p class="mt-1 text-sm">{{education.institution}}</p>
+              <p class="mt-1 text-xs text-theme">{{education.period}}</p>
+            </div>
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="languages-heading">
+        <h3 id="languages-heading" class="mb-3 text-lg font-semibold">Languages</h3>
+        <p class="text-sm leading-6">{{profile.languages.join(' · ')}}</p>
+      </section>
+    </aside>
+  </div>
 </article>
